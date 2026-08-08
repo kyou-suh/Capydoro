@@ -19,7 +19,14 @@ html {
 }
 
 body {
-    min-height: 100vh;
+    min-height: 100svh;
+
+    margin: 0;
+    padding: 20px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     font-family:
         "Segoe UI",
@@ -28,8 +35,28 @@ body {
 
     color: #5b4035;
 
-    /* CAPYBARA BACKGROUND */
     background-color: #8a6352;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    position: relative;
+}
+
+
+/* =====================================================
+   FIXED CAPYBARA BACKGROUND
+===================================================== */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -1;
+
     background-image:
         linear-gradient(
             rgba(92, 63, 50, 0.15),
@@ -38,10 +65,12 @@ body {
         url("capybara-bg.jpg");
 
     background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
 
-    overflow-x: hidden;
+    background-position: center center;
+
+    background-repeat: no-repeat;
+
+    transform: translateZ(0);
 }
 
 
@@ -50,9 +79,11 @@ body {
 ===================================================== */
 
 .app {
-    width: min(520px, calc(100% - 30px));
+    position: relative;
 
-    margin: 30px auto 40px;
+    width: min(520px, 100%);
+
+    margin: 0 auto;
 
     padding: 28px;
 
@@ -702,6 +733,7 @@ footer {
     animation: modalPop 0.2s ease;
 }
 
+
 @keyframes modalPop {
 
     from {
@@ -947,28 +979,37 @@ input:focus-visible {
 
 
 /* =====================================================
-   MOBILE
+   TABLET / MOBILE
 ===================================================== */
 
 @media (max-width: 600px) {
 
     body {
-        background-attachment: scroll;
+        min-height: 100svh;
+
+        padding: 12px 10px;
+
+        align-items: center;
+
+        justify-content: center;
     }
 
-    .app {
-        width: calc(100% - 20px);
 
-        margin: 10px auto 25px;
+    .app {
+        width: 100%;
+
+        margin: 0;
 
         padding: 18px;
 
         border-radius: 24px;
     }
 
+
     .header {
         margin-bottom: 16px;
     }
+
 
     .brand-icon {
         width: 48px;
@@ -977,13 +1018,16 @@ input:focus-visible {
         border-radius: 15px;
     }
 
+
     .brand-text h1 {
         font-size: 21px;
     }
 
+
     .brand-text p {
         font-size: 11px;
     }
+
 
     .settings-btn {
         width: 40px;
@@ -992,17 +1036,20 @@ input:focus-visible {
         font-size: 18px;
     }
 
+
     .mode-btn {
         padding: 11px 5px;
 
         font-size: 11px;
     }
 
+
     .timer-card {
         padding: 24px 16px 21px;
 
         border-radius: 21px;
     }
+
 
     .timer {
         font-size: clamp(
@@ -1014,13 +1061,16 @@ input:focus-visible {
         letter-spacing: -3px;
     }
 
+
     .timer .colon {
         margin: 0 4px;
     }
 
+
     .start-btn {
         min-width: 135px;
     }
+
 
     .quote-card {
         padding: 12px;
@@ -1028,33 +1078,45 @@ input:focus-visible {
         gap: 10px;
     }
 
+
     .quote-capy {
         width: 48px;
         height: 48px;
     }
 
+
     .quote-content p {
         font-size: 12px;
     }
+
 
     .stats {
         gap: 7px;
     }
 
+
     .stat {
         min-height: 95px;
     }
+
 
     .stat-icon {
         font-size: 18px;
     }
 
+
     .stat strong {
         font-size: 17px;
     }
 
+
     .stat small {
         font-size: 9px;
+    }
+
+
+    footer {
+        padding-top: 16px;
     }
 }
 
@@ -1065,36 +1127,50 @@ input:focus-visible {
 
 @media (max-width: 380px) {
 
+    body {
+        padding: 8px;
+    }
+
+
     .app {
-        width: calc(100% - 12px);
+        width: 100%;
 
         padding: 14px;
+
+        border-radius: 22px;
     }
+
 
     .brand-text h1 {
         font-size: 19px;
     }
 
+
     .modes {
         padding: 4px;
     }
+
 
     .mode-btn {
         font-size: 10px;
     }
 
+
     .timer {
         font-size: 60px;
     }
+
 
     .controls {
         gap: 9px;
     }
 
+
     .reset-btn {
         width: 42px;
         height: 42px;
     }
+
 
     .start-btn {
         min-width: 120px;
@@ -1102,6 +1178,58 @@ input:focus-visible {
         height: 48px;
 
         padding: 0 18px;
+    }
+
+
+    .quote-card {
+        min-height: 70px;
+    }
+
+
+    .quote-capy {
+        width: 44px;
+        height: 44px;
+    }
+
+
+    .stat {
+        min-height: 88px;
+    }
+}
+
+
+/* =====================================================
+   VERY SHORT SCREENS
+===================================================== */
+
+@media (max-height: 700px) and (min-width: 601px) {
+
+    body {
+        align-items: flex-start;
+
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: 0.01ms !important;
+
+        animation-duration: 0.01ms !important;
+
+        animation-iteration-count: 1 !important;
     }
 
 }
