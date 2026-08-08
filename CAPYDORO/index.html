@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#805c4d"
+    >
+
+    <meta
+        name="description"
+        content="CAPYDORO - A cozy capybara Pomodoro timer."
+    >
+
+    <title>CAPYDORO</title>
+
+    <!-- PWA -->
+    <link
+        rel="manifest"
+        href="manifest.json"
+    >
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+
+<body>
+
+    <main class="app">
+
+        <!-- ==============================
+             HEADER
+        =============================== -->
+
+        <header class="header">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <img
+                        src="Capy.jfif"
+                        alt="Cute capybara"
+                    >
+                </div>
+
+                <div class="brand-text">
+
+                    <h1>CAPYDORO</h1>
+
+                    <p>
+                        Focus like a capybara.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="settings-btn"
+                id="settingsBtn"
+                type="button"
+                aria-label="Open settings"
+            >
+                ⚙️
+            </button>
+
+        </header>
+
+
+        <!-- ==============================
+             TIMER MODES
+        =============================== -->
+
+        <nav
+            class="modes"
+            aria-label="Timer modes"
+        >
+
+            <button
+                class="mode-btn active"
+                data-mode="pomodoro"
+                type="button"
+            >
+                Focus
+            </button>
+
+            <button
+                class="mode-btn"
+                data-mode="short"
+                type="button"
+            >
+                Short Break
+            </button>
+
+            <button
+                class="mode-btn"
+                data-mode="long"
+                type="button"
+            >
+                Long Break
+            </button>
+
+        </nav>
+
+
+        <!-- ==============================
+             TIMER
+        =============================== -->
+
+        <section
+            class="timer-card"
+            aria-label="Pomodoro timer"
+        >
+
+            <div class="status">
+
+                <span
+                    class="status-dot"
+                    aria-hidden="true"
+                ></span>
+
+                <span id="statusText">
+                    Time to focus!
+                </span>
+
+            </div>
+
+
+            <div
+                class="timer"
+                aria-live="polite"
+                aria-atomic="true"
+            >
+
+                <span id="minutes">
+                    25
+                </span>
+
+                <span class="colon">
+                    :
+                </span>
+
+                <span id="seconds">
+                    00
+                </span>
+
+            </div>
+
+
+            <div
+                class="progress-container"
+                aria-hidden="true"
+            >
+
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                ></div>
+
+            </div>
+
+
+            <div class="session">
+
+                Session
+
+                <span id="sessionNumber">
+                    1
+                </span>
+
+            </div>
+
+
+            <!-- CONTROLS -->
+
+            <div class="controls">
+
+                <button
+                    class="reset-btn"
+                    id="resetBtn"
+                    type="button"
+                    aria-label="Reset timer"
+                    title="Reset"
+                >
+                    ↻
+                </button>
+
+
+                <button
+                    class="start-btn"
+                    id="startBtn"
+                    type="button"
+                >
+
+                    <span id="startIcon">
+                        ▶
+                    </span>
+
+                    <span id="startText">
+                        Start
+                    </span>
+
+                </button>
+
+
+                <button
+                    class="reset-btn"
+                    id="skipBtn"
+                    type="button"
+                    aria-label="Skip timer"
+                    title="Skip"
+                >
+                    ⏭
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             CAPYBARA QUOTE
+        =============================== -->
+
+        <section class="quote-card">
+
+            <div class="quote-capy">
+
+                <img
+                    src="Capy.jfif"
+                    alt="Cute capybara"
+                >
+
+            </div>
+
+
+            <div class="quote-content">
+
+                <p id="quote">
+                    "Slow and steady, just like a capybara."
+                </p>
+
+                <span>
+                    — Capybara wisdom
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             STATS
+        =============================== -->
+
+        <section
+            class="stats"
+            aria-label="Your statistics"
+        >
+
+            <div class="stat">
+
+                <span
+                    class="stat-icon"
+                    aria-hidden="true"
+                >
+                    🍅
+                </span>
+
+                <strong id="completedSessions">
+                    0
+                </strong>
+
+                <small>
+                    Sessions
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span
+                    class="stat-icon"
+                    aria-hidden="true"
+                >
+                    ⏱️
+                </span>
+
+                <strong id="focusMinutes">
+                    0
+                </strong>
+
+                <small>
+                    Focus Minutes
+                </small>
+
+            </div>
+
+
+            <div class="stat">
+
+                <span
+                    class="stat-icon"
+                    aria-hidden="true"
+                >
+                    🔥
+                </span>
+
+                <strong id="streak">
+                    0
+                </strong>
+
+                <small>
+                    Streak
+                </small>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==============================
+             FOOTER
+        =============================== -->
+
+        <footer>
+            Made by KLOWI
+        </footer>
+
+    </main>
+
+
+    <!-- ==============================
+         SETTINGS MODAL
+    =============================== -->
+
+    <div
+        class="modal hidden"
+        id="settingsModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settingsTitle"
+    >
+
+        <div class="modal-box">
+
+            <button
+                class="close-btn"
+                id="closeSettings"
+                type="button"
+                aria-label="Close settings"
+            >
+                ×
+            </button>
+
+
+            <h2 id="settingsTitle">
+                Timer Settings
+            </h2>
+
+            <p class="modal-subtitle">
+                Customize your focus sessions.
+            </p>
+
+
+            <!-- Focus -->
+
+            <div class="setting-group">
+
+                <label for="focusInput">
+                    Focus
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="number"
+                        id="focusInput"
+                        min="1"
+                        max="120"
+                        value="25"
+                    >
+
+                    <span>
+                        min
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Short Break -->
+
+            <div class="setting-group">
+
+                <label for="shortInput">
+                    Short Break
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="number"
+                        id="shortInput"
+                        min="1"
+                        max="60"
+                        value="5"
+                    >
+
+                    <span>
+                        min
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Long Break -->
+
+            <div class="setting-group">
+
+                <label for="longInput">
+                    Long Break
+                </label>
+
+                <div class="input-wrap">
+
+                    <input
+                        type="number"
+                        id="longInput"
+                        min="1"
+                        max="120"
+                        value="15"
+                    >
+
+                    <span>
+                        min
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="save-btn"
+                id="saveSettings"
+                type="button"
+            >
+                Save Settings
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

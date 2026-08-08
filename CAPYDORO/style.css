@@ -1,0 +1,1107 @@
+/* =====================================================
+   CAPYDORO
+   Capybara Pomodoro Timer
+===================================================== */
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: #5b4035;
+
+    /* CAPYBARA BACKGROUND */
+    background-color: #8a6352;
+    background-image:
+        linear-gradient(
+            rgba(92, 63, 50, 0.15),
+            rgba(92, 63, 50, 0.15)
+        ),
+        url("capybara-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   APP
+===================================================== */
+
+.app {
+    width: min(520px, calc(100% - 30px));
+
+    margin: 30px auto 40px;
+
+    padding: 28px;
+
+    background: #f6eadc;
+
+    border: 2px solid rgba(255, 255, 255, 0.75);
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 15px 40px rgba(73, 45, 35, 0.25);
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   CAPYBARA IMAGE
+===================================================== */
+
+.brand-icon {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #f3d2ae;
+
+    border-radius: 17px;
+
+    border-bottom: 5px solid #c9946d;
+
+    box-shadow:
+        0 3px 0 rgba(111, 72, 55, 0.15);
+}
+
+.brand-icon img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+
+/* =====================================================
+   BRAND TEXT
+===================================================== */
+
+.brand-text h1 {
+    font-size: 24px;
+
+    line-height: 1.1;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+    color: #5a3d32;
+}
+
+.brand-text p {
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #967a6c;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   SETTINGS
+===================================================== */
+
+.settings-btn {
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #f2d4b0;
+
+    color: #604438;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.settings-btn:hover {
+    transform: rotate(20deg);
+
+    background: #e9c69f;
+}
+
+.settings-btn:active {
+    transform: scale(0.92);
+}
+
+
+/* =====================================================
+   MODES
+===================================================== */
+
+.modes {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 5px;
+
+    margin-bottom: 18px;
+
+    background: #ead8c5;
+
+    border-radius: 16px;
+}
+
+.mode-btn {
+    flex: 1;
+
+    border: none;
+
+    padding: 13px 8px;
+
+    border-radius: 12px;
+
+    background: transparent;
+
+    color: #72584b;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.mode-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.mode-btn.active {
+    background: #ffffff;
+
+    color: #65483b;
+
+    box-shadow:
+        0 3px 8px rgba(90, 58, 44, 0.12);
+}
+
+
+/* =====================================================
+   TIMER CARD
+===================================================== */
+
+.timer-card {
+    padding: 28px 25px 24px;
+
+    background: #fffdfb;
+
+    border-radius: 25px;
+
+    text-align: center;
+
+    box-shadow:
+        0 4px 15px rgba(87, 57, 44, 0.05);
+}
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.status {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 10px;
+
+    color: #927b6e;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    display: inline-block;
+
+    border-radius: 50%;
+
+    background: #f2d6d3;
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+.timer {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: #614337;
+
+    font-size: clamp(70px, 17vw, 104px);
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -4px;
+
+    font-variant-numeric: tabular-nums;
+
+    margin: 8px 0 20px;
+}
+
+.timer .colon {
+    margin: 0 7px;
+
+    color: #ad9b91;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.progress-container {
+    width: 100%;
+    height: 9px;
+
+    overflow: hidden;
+
+    background: #e9ded3;
+
+    border-radius: 20px;
+
+    margin-bottom: 13px;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background: #9a6b56;
+
+    border-radius: inherit;
+
+    transition: width 0.25s linear;
+}
+
+
+/* =====================================================
+   SESSION
+===================================================== */
+
+.session {
+    color: #9b867b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 22px;
+}
+
+.session span {
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   CONTROLS
+===================================================== */
+
+.controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+}
+
+.reset-btn {
+    width: 46px;
+    height: 46px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #f2dfca;
+
+    color: #6d5042;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease;
+}
+
+.reset-btn:hover {
+    background: #ecd1b4;
+
+    transform: translateY(-2px);
+}
+
+.reset-btn:active {
+    transform: scale(0.92);
+}
+
+.start-btn {
+    min-width: 145px;
+
+    height: 52px;
+
+    padding: 0 25px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: #815b4a;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    border-bottom: 5px solid #624436;
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease,
+        border-bottom-width 0.15s ease;
+}
+
+.start-btn:hover {
+    background: #916754;
+
+    transform: translateY(-2px);
+}
+
+.start-btn:active {
+    transform: translateY(3px);
+
+    border-bottom-width: 2px;
+}
+
+#startIcon {
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   QUOTE CARD
+===================================================== */
+
+.quote-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 20px;
+
+    padding: 14px 16px;
+
+    min-height: 82px;
+
+    background: #f5dfc6;
+
+    border-radius: 18px;
+}
+
+
+/* =====================================================
+   QUOTE CAPYBARA IMAGE
+===================================================== */
+
+.quote-capy {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    border-radius: 15px;
+
+    background: #f0c99f;
+}
+
+.quote-capy img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.quote-content {
+    min-width: 0;
+}
+
+.quote-content p {
+    color: #62483c;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    margin-bottom: 3px;
+}
+
+.quote-content span {
+    color: #a18778;
+
+    font-size: 11px;
+
+    font-weight: 500;
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.stat {
+    min-height: 105px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 6px;
+
+    background: #fffdfb;
+
+    border-radius: 17px;
+
+    text-align: center;
+
+    box-shadow:
+        0 3px 12px rgba(83, 54, 41, 0.04);
+}
+
+.stat-icon {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 20px;
+}
+
+.stat strong {
+    display: block;
+
+    color: #65483c;
+
+    font-size: 19px;
+
+    line-height: 1.2;
+}
+
+.stat small {
+    display: block;
+
+    margin-top: 4px;
+
+    color: #9b8478;
+
+    font-size: 10px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    padding-top: 20px;
+
+    text-align: center;
+
+    color: #a58d80;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =====================================================
+   SETTINGS MODAL
+===================================================== */
+
+.modal {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(65, 43, 35, 0.55);
+
+    backdrop-filter: blur(5px);
+
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+
+    width: min(400px, 100%);
+
+    padding: 30px;
+
+    background: #f7eadc;
+
+    border: 2px solid rgba(255, 255, 255, 0.7);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 50px rgba(53, 34, 27, 0.3);
+
+    animation: modalPop 0.2s ease;
+}
+
+@keyframes modalPop {
+
+    from {
+        opacity: 0;
+
+        transform:
+            scale(0.94)
+            translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            scale(1)
+            translateY(0);
+    }
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+===================================================== */
+
+.close-btn {
+    position: absolute;
+
+    top: 13px;
+    right: 15px;
+
+    width: 35px;
+    height: 35px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #edd7c1;
+
+    color: #6c4c3e;
+
+    font-size: 24px;
+
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.close-btn:hover {
+    background: #e5c8aa;
+
+    transform: rotate(90deg);
+}
+
+
+/* =====================================================
+   MODAL TEXT
+===================================================== */
+
+.modal-box h2 {
+    color: #5f4236;
+
+    font-size: 21px;
+
+    margin-bottom: 5px;
+}
+
+.modal-subtitle {
+    color: #9b8173;
+
+    font-size: 12px;
+
+    margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   SETTINGS INPUTS
+===================================================== */
+
+.setting-group {
+    margin-bottom: 15px;
+}
+
+.setting-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #6d5043;
+
+    font-size: 13px;
+
+    font-weight: 700;
+}
+
+.input-wrap {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 3px 13px;
+
+    background: #fffdfb;
+
+    border: 2px solid transparent;
+
+    border-radius: 12px;
+
+    transition:
+        border-color 0.2s ease;
+}
+
+.input-wrap:focus-within {
+    border-color: #b58a70;
+}
+
+.input-wrap input {
+    width: 100%;
+
+    padding: 10px 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    color: #62463a;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+
+/* Remove number arrows */
+
+.input-wrap input::-webkit-outer-spin-button,
+.input-wrap input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+
+    margin: 0;
+}
+
+.input-wrap input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.input-wrap span {
+    flex-shrink: 0;
+
+    color: #a1897b;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   SAVE BUTTON
+===================================================== */
+
+.save-btn {
+    width: 100%;
+
+    margin-top: 8px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #815b4a;
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    cursor: pointer;
+
+    border-bottom: 4px solid #624436;
+
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease;
+}
+
+.save-btn:hover {
+    background: #916754;
+
+    transform: translateY(-1px);
+}
+
+.save-btn:active {
+    transform: translateY(2px);
+}
+
+
+/* =====================================================
+   DISABLED SETTINGS
+===================================================== */
+
+.input-wrap input:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.55;
+}
+
+.save-btn:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.5;
+
+    transform: none;
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid rgba(153, 104, 80, 0.35);
+
+    outline-offset: 2px;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+    }
+
+    .app {
+        width: calc(100% - 20px);
+
+        margin: 10px auto 25px;
+
+        padding: 18px;
+
+        border-radius: 24px;
+    }
+
+    .header {
+        margin-bottom: 16px;
+    }
+
+    .brand-icon {
+        width: 48px;
+        height: 48px;
+
+        border-radius: 15px;
+    }
+
+    .brand-text h1 {
+        font-size: 21px;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+    }
+
+    .settings-btn {
+        width: 40px;
+        height: 40px;
+
+        font-size: 18px;
+    }
+
+    .mode-btn {
+        padding: 11px 5px;
+
+        font-size: 11px;
+    }
+
+    .timer-card {
+        padding: 24px 16px 21px;
+
+        border-radius: 21px;
+    }
+
+    .timer {
+        font-size: clamp(
+            64px,
+            20vw,
+            88px
+        );
+
+        letter-spacing: -3px;
+    }
+
+    .timer .colon {
+        margin: 0 4px;
+    }
+
+    .start-btn {
+        min-width: 135px;
+    }
+
+    .quote-card {
+        padding: 12px;
+
+        gap: 10px;
+    }
+
+    .quote-capy {
+        width: 48px;
+        height: 48px;
+    }
+
+    .quote-content p {
+        font-size: 12px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        min-height: 95px;
+    }
+
+    .stat-icon {
+        font-size: 18px;
+    }
+
+    .stat strong {
+        font-size: 17px;
+    }
+
+    .stat small {
+        font-size: 9px;
+    }
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .app {
+        width: calc(100% - 12px);
+
+        padding: 14px;
+    }
+
+    .brand-text h1 {
+        font-size: 19px;
+    }
+
+    .modes {
+        padding: 4px;
+    }
+
+    .mode-btn {
+        font-size: 10px;
+    }
+
+    .timer {
+        font-size: 60px;
+    }
+
+    .controls {
+        gap: 9px;
+    }
+
+    .reset-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .start-btn {
+        min-width: 120px;
+
+        height: 48px;
+
+        padding: 0 18px;
+    }
+
+}

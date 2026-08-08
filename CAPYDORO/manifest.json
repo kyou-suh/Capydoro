@@ -1,0 +1,23 @@
+{
+    "name": "CAPYDORO - Capybara Pomodoro",
+    "short_name": "CAPYDORO",
+    "description": "A cozy capybara-themed Pomodoro timer made by KLOWI.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f6eadc",
+    "theme_color": "#805c4d",
+    "orientation": "portrait",
+    "scope": "./",
+    "icons": [
+        {
+            "src": "Capy.jfif",
+            "sizes": "192x192",
+            "type": "image/jpeg"
+        },
+        {
+            "src": "Capy.jfif",
+            "sizes": "512x512",
+            "type": "image/jpeg"
+        }
+    ]
+}
